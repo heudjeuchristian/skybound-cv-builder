@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBound CV Builder | Cabin Crew Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; margin: 0; padding: 0; }
+        
+        /* Premium Web Preview Container */
+        .cv-container-shadow {
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+          transition: transform 0.3s ease;
+        }
+
+        .cv-preview { 
+          aspect-ratio: 210 / 297;
+          width: 100%;
+          background: white;
+          padding: 15mm;
+          box-sizing: border-box;
+          display: block;
+          position: relative;
+        }
+
+        /* 
+           STRICT PRINT LOGIC
+        */
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+            
+            /* Hide EVERYTHING by default */
+            body * {
+                visibility: hidden;
+            }
+
+            /* Show ONLY the CV Preview and its children */
+            .cv-preview, .cv-preview * {
+                visibility: visible !important;
+            }
+
+            /* Position the CV Preview at the very top-left of the print page */
+            .cv-preview {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                margin: 0 !important;
+                padding: 15mm !important;
+                border: none !important;
+                box-shadow: none !important;
+                background: white !important;
+                visibility: visible !important;
+                display: block !important;
+                z-index: 9999;
+            }
+
+            /* Ensure background colors and images are printed */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.36.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
